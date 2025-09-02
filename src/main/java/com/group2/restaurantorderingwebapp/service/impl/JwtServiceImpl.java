@@ -62,7 +62,7 @@ public class JwtServiceImpl implements JwtService {
     private String buildToken(Map<String, Object> extraClaims, UserDetails userDetails, Long jwtExpiration){
         return Jwts
                 .builder()
-                .setClaims(extraClaims)
+                .setClaims(extraClaims) //Đây là mục mình tự định nghĩa để verify token, để phân quyền
                 .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))

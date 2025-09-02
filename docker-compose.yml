@@ -7,7 +7,7 @@ services:
     restart: unless-stopped
     environment:
       - MYSQL_DATABASE=meomeodb
-      - MYSQL_ROOT_PASSWORD=5zm7aa8o
+      - MYSQL_ROOT_PASSWORD=
     ports:
       - '3306:3306'
     volumes:

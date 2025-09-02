@@ -55,7 +55,7 @@ public class DishController {
             @RequestParam(value = "pageSize",defaultValue = "10", required = false) int pageSize,
             @RequestParam(value = "sortBy",defaultValue = "dishName", required = false) String sortBy
     ){
-        Pageable pageable = PageRequest.of(pageNo -1,pageSize, Sort.by(sortBy).ascending() );
+        Pageable pageable = PageRequest.of(pageNo -1,pageSize, Sort.by(sortBy).ascending());
         ApiResponse apiResponse = ApiResponse.success(dishService.getAllDishes(pageable));
         return new ResponseEntity<>(apiResponse, HttpStatus.OK);
     }

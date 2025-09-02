@@ -37,7 +37,6 @@ public class PaymentController {
     public ResponseEntity<VnPayResponse> createPayment(@RequestBody @Valid PaymentRequest paymentRequest, HttpServletRequest request) throws Exception {
 
         return new ResponseEntity<>(paymentService.createPayment(paymentRequest, request), HttpStatus.CREATED);
-
     }
 
 //    @GetMapping("/vn-pay-callback")
@@ -47,8 +46,6 @@ public class PaymentController {
 //        PaymentResponse paymentResponse = paymentService.payCallBackHandle(request);
 //        return "bill";
 //    }
-
-
 
     @GetMapping("/{paymentId}")
     @Operation(summary = "Get Payment", description = "Get Payment API")

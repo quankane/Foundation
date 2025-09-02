@@ -20,6 +20,7 @@ import com.group2.restaurantorderingwebapp.service.JwtService;
 import com.group2.restaurantorderingwebapp.service.SendEmailService;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -34,6 +35,7 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthenticationServiceImpl implements AuthenticationService {
 
     private final AuthenticationManager authenticationManager;
@@ -64,6 +66,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         String jwtToken = jwtService.generateToken(user, jwtService.getExpirationTime()*24*3);
         String refreshToken = jwtService.generateToken(user,jwtService.getExpirationTime()*24*7);
         UserResponse userResponse = modelMapper.map(user, UserResponse.class);
+        log.info("1");
         Cart cart = cartRepository.findByUser(user).orElseThrow(() -> new ResourceNotFoundException("cart", "userId",user.getUsername()));
         userResponse.setCart(cart);
         return JwtAuthResponse.builder()

@@ -12,18 +12,18 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQL8Dialect
-        show_sql: true
+        show_sql: false
         format_sql: true
   datasource:
     url: jdbc:mysql://localhost:3306/meomeodb?createDatabaseIfNotExist=true
     username: root
-    password: 5zm7aa8o
+    password:
     driver-class-name: com.mysql.cj.jdbc.Driver
   mail:
     host: smtp.gmail.com
     port: 587
-    username: bangtranvan08@gmail.com
-    password: corzmmfcsvvwplal
+    username: quanducbui2017@gmail.com
+    password: jxkbjrpdpwavwzjl
     properties:
       mail:
         smtp:
