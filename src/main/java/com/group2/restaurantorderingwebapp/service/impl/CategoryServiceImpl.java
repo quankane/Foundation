@@ -61,14 +61,16 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<CategoryResponse> getAllCategory() {
         String field = "allCategory";
-        var json = redisService.getHash(KEY, field);
-        if (json == null) {
+//        var json = redisService.getHash(KEY, field);
+//        if (json == null) {
 
             List<CategoryResponse> categories = categoryRepository.findAll().stream().map(category -> modelMapper.map(category, CategoryResponse.class)).toList();
-            redisService.setHashRedis(KEY, field, redisService.convertToJson(categories));
+//            redisService.setHashRedis(KEY, field, redisService.convertToJson(categories));
+            System.out.println("Chạy đến 1");
             return categories;
-        }
-        return (List<CategoryResponse>) redisService.convertToObject((String) json, List.class);
+//        }
+//        System.out.println("Chạy đến 2");
+//        return (List<CategoryResponse>) redisService.convertToObject((String) json, List.class);
 
   }
 
@@ -86,7 +88,7 @@ public class CategoryServiceImpl implements CategoryService {
         var json  = redisService.getHash(KEY,field);
         if (json == null){
 
-        Category categories = categoryRepository.findByCategoryName(categoryName).orElseThrow(()->new ResourceNotFoundException("Category","name",categoryName));
+        Category categories = categoryRepository.findByCategoryNameIgnoreCase(categoryName).orElseThrow(()->new ResourceNotFoundException("Category","name",categoryName));
         CategoryResponse categoryResponse =  modelMapper.map(categories, CategoryResponse.class);
         redisService.setHashRedis(KEY,field,redisService.convertToJson(categoryResponse));
         return categoryResponse;

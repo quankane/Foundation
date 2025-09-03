@@ -45,7 +45,7 @@ public class DishServiceImpl implements DishService {
         Dish dish = modelMapper.map(dishRequest,Dish.class);
         Set<Category> categories = new HashSet<>();
         for (String categoryName : dishRequest.getCategories()) {
-            Category category = categoryRepository.findByCategoryName(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
+            Category category = categoryRepository.findByCategoryNameIgnoreCase(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
             categories.add(category);
         }
         dish.setCategories(categories);
@@ -105,7 +105,7 @@ public class DishServiceImpl implements DishService {
         modelMapper.map(dishRequest,dish);
         Set<Category> categories = new HashSet<>();
         for (String categoryName : dishRequest.getCategories()) {
-            Category category = categoryRepository.findByCategoryName(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
+            Category category = categoryRepository.findByCategoryNameIgnoreCase(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
             categories.add(category);
         }
 
@@ -137,7 +137,7 @@ public class DishServiceImpl implements DishService {
         var json  = redisService.getHash(KEY,field);
         if (json == null){
 
-        Category category = categoryRepository.findByCategoryName(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
+        Category category = categoryRepository.findByCategoryNameIgnoreCase(categoryName).orElseThrow(() -> new ResourceNotFoundException("Category", "name", categoryName));
         List<Dish> dishes = dishRepository.findAllByCategories(category);
         List<DishResponse> dishResponses =  dishes.stream().map(dish -> {
             DishResponse dishResponse = modelMapper.map(dish, DishResponse.class);

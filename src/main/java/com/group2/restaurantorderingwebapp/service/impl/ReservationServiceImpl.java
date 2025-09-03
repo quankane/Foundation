@@ -34,6 +34,7 @@ public class ReservationServiceImpl implements ReservationService {
 
     @Override
     public ReservationResponse create(ReservationRequest reservationRequest) {
+        System.out.println("Có chạy đến đây 0");
         User user;
         if (reservationRequest.getUserId() != null) {
             user = userRepository.findById(reservationRequest.getUserId()).orElseThrow(() -> new ResourceNotFoundException("User", "id", reservationRequest.getUserId()));
@@ -41,20 +42,22 @@ public class ReservationServiceImpl implements ReservationService {
             LocalDateTime now = LocalDateTime.now();
             user = userService.createGuestUser("guest" + now);
         }
-
-      if(reservationRepository.existsReservationWithSameTimeSlot(reservationRequest.getOrderTime())) {
-            throw new AppException(ErrorCode.RESERVATION_ALREADY_EXISTS);
-      }
+        System.out.println("Có chạy đến đây 01");
+//      if(reservationRepository.existsReservationWithSameTimeSlot(reservationRequest.getOrderTime())) {
+//            throw new AppException(ErrorCode.RESERVATION_ALREADY_EXISTS);
+//      }
+        System.out.println("Có chạy đến đây 02");
         if (reservationRequest.getQuantityTables() > 15) {
             throw new AppException(ErrorCode.RESERVATION_NOT_ENOUGH_TABLES);
         }
-
+        System.out.println("Có chạy đến đây 02");
         Reservation reservation = modelMapper.map(reservationRequest, Reservation.class);
         Set<Order> orders = new HashSet<>();
         for (Long orderId : reservationRequest.getOrderIds()) {
             Order order = orderRepository.findById(orderId).orElseThrow(() -> new ResourceNotFoundException("Order", "id", orderId));
             orders.add(order);
         }
+        System.out.println("Có chạy đến đây 1");
         reservation.setQuantityTables(reservationRequest.getQuantityTables());
         reservation.setUser(user);
         reservation.setOrders(orders);
