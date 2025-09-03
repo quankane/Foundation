@@ -11,8 +11,10 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class PageCustom<T> {
+
     private int pageNo;
     private int pageSize;
     private int totalPages;
     List<T> pageContent;
+
 }

@@ -6,19 +6,18 @@ spring:
       on-profile: docker
   devtools:
     add-properties: true
+  datasource:
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/meomeoDB
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
   jpa:
+    show-sql: false
     hibernate:
       ddl-auto: update
     properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQL8Dialect
-        show_sql: true
-        format_sql: true
-  datasource:
-    url: jdbc:mysql://mysql:3306/meomeodb?createDatabaseIfNotExist=true
-    username: root
-    password: 5zm7aa8o
-    driver-class-name: com.mysql.cj.jdbc.Driver
+      hibernate:dialect: org.hibernate.dialect.PostgreSQLDialect
+#    driver-class-name: com.mysql.cj.jdbc.Driver
   mail:
     host: smtp.gmail.com
     port: 587

@@ -27,17 +27,17 @@ public class User extends BaseEntity implements UserDetails {
     private Long userId;
     @Column(columnDefinition = "TEXT" )
     private String imageUrl;
-    @Column(columnDefinition = "varchar(120) collate 'utf8_bin'" )
+    @Column(columnDefinition = "varchar(120) " )
     private String firstName;
-    @Column(columnDefinition = "varchar(120) collate 'utf8_bin'" )
+    @Column(columnDefinition = "varchar(120)" )
     private String lastName;
     @Column(nullable = false,unique = true)
     private String phoneNumber;
     @Column(nullable = false)
     private String email;
-    @Column(columnDefinition = "varchar(120) collate 'utf8_bin'" ,nullable = false)
+    @Column(columnDefinition = "varchar(120)" ,nullable = false)
     private String password;
-    @Column(columnDefinition = "varchar(120) collate 'utf8_bin'" )
+    @Column(columnDefinition = "varchar(120)" )
     private String address;
     private String gender;
     private LocalDate Dob;
