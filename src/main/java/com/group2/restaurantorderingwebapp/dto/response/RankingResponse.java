@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Getter
@@ -15,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RankingResponse {
-    private LocalDateTime createAt;
+    private Date createAt;
     private Long rankingId;
     private String comment;
     private int rankingStars;

@@ -25,6 +25,6 @@ public class UserResponse {
     private String gender;
     private LocalDate Dob;
     private boolean status;
-    private Set<Role> roles;
-    private Cart cart;
+    private Set<RoleResponse> roles;
+    private CartResponse cart;
 }

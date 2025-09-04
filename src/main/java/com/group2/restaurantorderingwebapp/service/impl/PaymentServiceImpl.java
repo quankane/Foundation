@@ -160,11 +160,12 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     public PageCustom<PaymentResponse> getAllPayment(Pageable pageable) {
         String field = "allPayment"+pageable.toString();
-        var json = redisService.getHash(KEY,field);
-        if (json == null)
-        {
-
+//        var json = redisService.getHash(KEY,field);
+//        if (json == null)
+//        {
+//            System.out.println("1");
         Page<Payment> page = paymentRepository.findAll(pageable);
+            System.out.println(page.getContent());
         PageCustom<PaymentResponse> pageCustom = PageCustom.<PaymentResponse>builder()
                 .pageNo(page.getNumber() + 1)
                 .pageSize(page.getSize())
@@ -180,8 +181,8 @@ public class PaymentServiceImpl implements PaymentService {
                 .build();
         redisService.setHashRedis(KEY,field,redisService.convertToJson(pageCustom));
         return pageCustom;
-        }
-        return redisService.convertToObject((String) json,PageCustom.class);
+//        }
+//        return redisService.convertToObject((String) json,PageCustom.class);
 
     }
 

@@ -41,13 +41,13 @@ public class SendEmailServiceImpl implements SendEmailService {
                         <div style="margin-top: 20px; font-size: 12px; text-align: center; color: #777;">
                             <p>This website is created by Team 2:</p>
                             <ul style="text-align: left; margin-top: 10px; list-style-type: none; padding: 0;">
-                                <li style="margin: 5px 0;">Nguyen Thi Na</li>
-                                <li style="margin: 5px 0;">Nguyen Thi Kim Anh</li>
-                                <li style="margin: 5px 0;">Ngo Thi Tu Khuyen</li>
-                                <li style="margin: 5px 0;">Tran Van Bang</li>
-                                <li style="margin: 5px 0;">Nguyen Duc Kien</li>
+                                <li style="margin: 5px 0;">Bui Duc Quan</li>
+                                <li style="margin: 5px 0;">Hoang Quoc Viet Quang</li>
+                                <li style="margin: 5px 0;">Ngo Quoc Quan</li>
+                                <li style="margin: 5px 0;">Pham Van Dat</li>
+                                <li style="margin: 5px 0;">Nguyen Hai Duong</li>
                             </ul>
-                            <p>&copy; 2024 Team 2. All rights reserved.</p>
+                            <p>&copy; 2025 Team 2. All rights reserved.</p>
                         </div>
                     </div>
                 </body>

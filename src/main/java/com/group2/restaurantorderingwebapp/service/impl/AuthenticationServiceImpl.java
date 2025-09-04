@@ -68,7 +68,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         UserResponse userResponse = modelMapper.map(user, UserResponse.class);
         log.info("1");
         Cart cart = cartRepository.findByUser(user).orElseThrow(() -> new ResourceNotFoundException("cart", "userId",user.getUsername()));
-        userResponse.setCart(cart);
+        userResponse.setCart(modelMapper.map(cart, CartResponse.class));
         return JwtAuthResponse.builder()
                 .accessToken(jwtToken)
                 .refreshToken(refreshToken)
@@ -137,7 +137,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         cart = cartRepository.save(cart);
 
         UserResponse userResponse =  modelMapper.map(user,UserResponse.class);
-        userResponse.setCart(cart);
+        userResponse.setCart(modelMapper.map(cart, CartResponse.class));
         return userResponse;
     }
 
