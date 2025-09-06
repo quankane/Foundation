@@ -10,9 +10,6 @@ import java.util.Optional;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category,Long> {
 
-
-
-
     boolean existsByCategoryName(String categoryName);
 
     Optional<Category> findByCategoryNameIgnoreCase(String categoryName);

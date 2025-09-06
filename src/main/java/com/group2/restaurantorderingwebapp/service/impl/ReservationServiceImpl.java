@@ -19,6 +19,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -39,7 +40,7 @@ public class ReservationServiceImpl implements ReservationService {
         if (reservationRequest.getUserId() != null) {
             user = userRepository.findById(reservationRequest.getUserId()).orElseThrow(() -> new ResourceNotFoundException("User", "id", reservationRequest.getUserId()));
         } else {
-            LocalDateTime now = LocalDateTime.now();
+            Date now = new Date();
             user = userService.createGuestUser("guest" + now);
         }
         System.out.println("Có chạy đến đây 01");

@@ -48,6 +48,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public VnPayResponse createPayment(PaymentRequest paymentRequest, HttpServletRequest request) {
+        System.out.println(1);
         long sumAmount = 0;
         List<Order> orders = new ArrayList<>();
         for (Long orderId : paymentRequest.getOrderIds()) {
@@ -87,6 +88,7 @@ public class PaymentServiceImpl implements PaymentService {
         String vnSecureHash = VnPayUtil.hmacSHA512(vnPayConfig.getSecretKey(), hashData);
         queryUrl += "&vnp_SecureHash=" + vnSecureHash;
         String paymentURl = vnPayConfig.getVnp_PayUrl() + "?" + queryUrl;
+        System.out.println("Payment Url: " + paymentURl);
         return VnPayResponse.builder()
                 .code(200)
                 .message("Success")

@@ -3,6 +3,7 @@ package com.group2.restaurantorderingwebapp.dto.request;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.Set;
 
 
@@ -12,7 +13,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 public class ReservationRequest {
-    private LocalDateTime orderTime;
+    private Date orderTime;
     private boolean type;
     private String address;
     private String fullname;
